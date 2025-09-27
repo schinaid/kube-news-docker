@@ -1,0 +1,13 @@
+services:
+  postgre:
+    image: postgres:${POSTGRES_TAG:-latest}
+    ports:
+      - 5432:5432
+    networks:
+      - kube_news_net
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-Postgres123}
+      POSTGRES_USER: ${POSTGRES_USER:-kubenews}
+      POSTGRES_DB: ${POSTGRES_DB:-kubenews}
+    volumes:
+      - postgre_docker_vol:/var/lib/postgresql/data

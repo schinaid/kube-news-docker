@@ -1,0 +1,17 @@
+services:
+  kube-news:
+    image: schinaid/kube-news:${KUBE_NEWS_TAG:-latest}
+    build:
+      context: ./src
+      dockerfile: Dockerfile
+    ports:
+      - 7171:8080
+    networks:
+      - kube_news_net
+    depends_on:
+      - database
+    environment:
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-Postgres123}
+      DB_USERNAME: ${POSTGRES_USER:-kubenews}
+      DB_DATABASE: ${POSTGRES_DB:-kubenews}
+      DB_HOST: postgres
